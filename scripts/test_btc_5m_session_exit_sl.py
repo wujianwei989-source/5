@@ -6,6 +6,7 @@ import os
 import subprocess
 import time
 from typing import Any, Optional
+from pathlib import Path
 
 import requests
 
@@ -260,9 +261,16 @@ def apply_profile(args: argparse.Namespace) -> argparse.Namespace:
     return args
 
 
+def default_repo_path() -> str:
+    env_repo = os.environ.get('BTC5M_REPO')
+    if env_repo:
+        return env_repo
+    return str(Path(__file__).resolve().parents[3] / 'pm-hl-conservative-plus-repo')
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--repo', default='/Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo')
+    ap.add_argument('--repo', default=default_repo_path())
     ap.add_argument('--profile', choices=['conservative', 'aggressive'], default='conservative')
     ap.add_argument('--threshold', type=float, default=None)
     ap.add_argument('--stake-usd', type=float, default=None)

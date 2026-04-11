@@ -20,13 +20,13 @@
 
 ## External dependency boundary
 - Order placement/close engine is delegated to:
-  - `/Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo/src/live/pm_live_trade_runner.py`
+  - `<your-workspace>/pm-hl-conservative-plus-repo/src/live/pm_live_trade_runner.py`
 - Auth source:
-  - `/Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo/.env`
+  - `<your-workspace>/pm-hl-conservative-plus-repo/.env` (or `BTC5M_ENV_FILE`)
 
 ## Runtime artifacts
 - Primary runtime dir (skill-isolated):
-  - `/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/runtime`
+  - `skills/btc-5m-live/runtime`
 - BTC 5m run logs follow `btc5m_*` naming.
 
 ## Isolation guidance

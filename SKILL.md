@@ -6,7 +6,7 @@ description: Run and monitor BTC 5-minute Up/Down trading on Polymarket using mo
 # BTC 5m Live
 
 ## Paths
-- Main trading repo: `/Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo`
+- Main trading repo: `<your-workspace>/pm-hl-conservative-plus-repo` (or set `BTC5M_REPO`)
 - Core runner: `src/live/pm_live_trade_runner.py`
 - Canonical skill runner: `scripts/test_btc_5m_session_exit_sl.py`
 - Skill control entrypoint: `scripts/btc5m_ctl.sh`
@@ -30,19 +30,19 @@ Use this skill when the operator wants to execute a BTC 5m momentum strategy:
 From trading repo root:
 
 ```bash
-.venv/bin/python /Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/test_btc_5m_session_exit_sl.py --profile conservative --execute
+.venv/bin/python scripts/test_btc_5m_session_exit_sl.py --profile conservative --execute
 ```
 
 Aggressive profile:
 
 ```bash
-.venv/bin/python /Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/test_btc_5m_session_exit_sl.py --profile aggressive --execute
+.venv/bin/python scripts/test_btc_5m_session_exit_sl.py --profile aggressive --execute
 ```
 
 Override profile params manually (example):
 
 ```bash
-.venv/bin/python /Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/test_btc_5m_session_exit_sl.py --profile conservative --stake-usd 5 --entry-timeout-min 90 --execute
+.venv/bin/python scripts/test_btc_5m_session_exit_sl.py --profile conservative --stake-usd 5 --entry-timeout-min 90 --execute
 ```
 
 ## Strategy Profiles

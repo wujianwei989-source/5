@@ -2,7 +2,8 @@
 set -euo pipefail
 
 PROFILE="${1:-conservative}"
-CTL="/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_ctl.sh"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CTL="$SCRIPT_DIR/btc5m_ctl.sh"
 
 if [[ "$PROFILE" != "conservative" && "$PROFILE" != "aggressive" ]]; then
   echo "Usage: $0 [conservative|aggressive]"

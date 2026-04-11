@@ -6,6 +6,10 @@ import os
 import pathlib
 
 
+def default_runtime_dir() -> str:
+    return str(pathlib.Path(__file__).resolve().parents[1] / "runtime")
+
+
 def parse_tail_json(path: str):
     txt = pathlib.Path(path).read_text(encoding="utf-8", errors="ignore")
     i = txt.rfind("\n{")
@@ -19,7 +23,7 @@ def parse_tail_json(path: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runtime-dir", default="/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/runtime")
+    ap.add_argument("--runtime-dir", default=default_runtime_dir())
     ap.add_argument("--mark", action="store_true")
     args = ap.parse_args()
 

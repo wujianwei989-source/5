@@ -3,7 +3,12 @@ import argparse
 import glob
 import json
 import os
+from pathlib import Path
 from collections import Counter
+
+
+def default_runtime_dir() -> str:
+    return str(Path(__file__).resolve().parents[1] / "runtime")
 
 
 def load_tail_json(path: str):
@@ -25,7 +30,7 @@ def load_tail_json(path: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runtime-dir", default="/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/runtime")
+    ap.add_argument("--runtime-dir", default=default_runtime_dir())
     ap.add_argument("--limit", type=int, default=20)
     args = ap.parse_args()
 

@@ -4,9 +4,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 RUNTIME_DIR="$SKILL_ROOT/runtime"
-REPO="/Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo"
-RUNNER="$SKILL_ROOT/scripts/test_btc_5m_session_exit_sl.py"
+WORKSPACE_ROOT="$(cd "$SKILL_ROOT/../.." && pwd)"
+REPO_DEFAULT="$WORKSPACE_ROOT/pm-hl-conservative-plus-repo"
+REPO="${BTC5M_REPO:-$REPO_DEFAULT}"
+RUNNER="${BTC5M_RUNNER:-$SKILL_ROOT/scripts/test_btc_5m_session_exit_sl.py}"
 VENV_PY="$REPO/.venv/bin/python"
+ENV_FILE="${BTC5M_ENV_FILE:-$REPO/.env}"
 
 PIDFILE="$RUNTIME_DIR/btc5m.pid"
 METAFILE="$RUNTIME_DIR/btc5m.meta.json"
@@ -76,9 +79,12 @@ cmd_start() {
   [[ -n "$threshold" ]] && runner_cmd+=("--threshold" "$threshold")
 
   (
-    set -a
-    source "$REPO/.env"
-    set +a
+    if [[ -f "$ENV_FILE" ]]; then
+      set -a
+      # shellcheck disable=SC1090
+      source "$ENV_FILE"
+      set +a
+    fi
     cd "$REPO"
     nohup "${runner_cmd[@]}" >"$log" 2>&1 &
     echo $! >"$PIDFILE"
