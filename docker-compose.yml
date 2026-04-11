@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  btc5m:
+    image: python:3.12-slim
+    working_dir: /workspace
+    command: ["bash", "-lc", "sleep infinity"]
+    volumes:
+      - /Users/evgenianosko/.openclaw/workspace:/workspace
+    env_file:
+      - /Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

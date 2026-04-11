@@ -8,7 +8,9 @@ description: Run and monitor BTC 5-minute Up/Down trading on Polymarket using mo
 ## Paths
 - Main trading repo: `/Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo`
 - Core runner: `src/live/pm_live_trade_runner.py`
-- Skill wrapper: `scripts/run_btc_5m_threshold_test.py`
+- Canonical skill runner: `scripts/test_btc_5m_session_exit_sl.py`
+- Skill control entrypoint: `scripts/btc5m_ctl.sh`
+- Compatibility wrapper (deprecated): `scripts/run_btc_5m_threshold_test.py`
 
 ## Strategy Alignment
 Use this skill when the operator wants to execute a BTC 5m momentum strategy:
@@ -53,13 +55,17 @@ Examples:
 - `btc5m conservative start`
 - `btc5m aggressive start`
 
-Handler:
+Handlers:
 - `scripts/btc5m_hot.sh [conservative|aggressive]`
+- `scripts/btc5m_ctl.sh start --profile [conservative|aggressive]`
+- `scripts/btc5m_ctl.sh status|stop|report|logs`
+- completion summary utility: `scripts/btc5m_latest_report.py --mark`
 
 Output:
-- writes run log: `runtime/btc5m_<profile>_<UTCSTAMP>.log`
+- isolated skill runtime logs: `skills/btc-5m-live/runtime/btc5m_<profile>_<UTCSTAMP>.log`
 
 ## Notes
-- Wrapper resolves current BTC 5m market slug (`btc-updown-5m-<bucket>`).
+- Canonical runner resolves current BTC 5m market slug (`btc-updown-5m-<bucket>`).
 - Real order placement is delegated to `pm_live_trade_runner.py` with `--force-side` and `--max-notional-usd`.
+- Keep BTC5m automation scoped to this skill contour (`btc5m_ctl.sh` + `skills/btc-5m-live/runtime`) to avoid cross-skill interference.
 - Keep all GitHub-facing docs and metadata in English.

@@ -50,6 +50,26 @@ Run aggressive profile:
 .venv/bin/python /Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/test_btc_5m_session_exit_sl.py --profile aggressive --execute
 ```
 
+Unified skill control (recommended):
+```bash
+/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_ctl.sh start --profile conservative
+/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_ctl.sh status
+/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_ctl.sh report --limit 20
+/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_ctl.sh stop
+```
+
+Runtime isolation:
+- skill runtime dir: `/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/runtime`
+- auth/env source: `/Users/evgenianosko/.openclaw/workspace/pm-hl-conservative-plus-repo/.env`
+- completion auto-report cron (topic 184): `btc5m-completion-autoreport-topic184`
+
+Optional Docker isolation:
+```bash
+/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_docker.sh up
+/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_docker.sh status
+/Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/btc5m_docker.sh down
+```
+
 ## Execution Checklist (Before Live Trade)
 Use this quick pre-flight checklist before any real order:
 
