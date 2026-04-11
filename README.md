@@ -12,3 +12,8 @@ This repository contains the OpenClaw skill for running and monitoring BTC 5-min
 1. Review `SKILL.md`
 2. Check profile in `config/btc_5m_profiles.yaml`
 3. Run scripts from `scripts/` as described in the skill
+
+## PR workflow
+- create feature branch
+- commit changes
+- open PR to `main` for review/history
