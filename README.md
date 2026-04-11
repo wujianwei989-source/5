@@ -50,6 +50,39 @@ Run aggressive profile:
 .venv/bin/python /Users/evgenianosko/.openclaw/workspace/skills/btc-5m-live/scripts/test_btc_5m_session_exit_sl.py --profile aggressive --execute
 ```
 
+## Execution Checklist (Before Live Trade)
+Use this quick pre-flight checklist before any real order:
+
+1. **Market validity**
+   - Confirm the BTC 5m market is active and not about to close unexpectedly.
+2. **Time-to-close window**
+   - Prefer entries around ~120 seconds left (with reasonable tolerance).
+3. **Impulse confirmation**
+   - Confirm the observed BTC move is meaningful (strategy reference: ~$70-$100).
+4. **Skew confirmation**
+   - Verify market skew supports the intended direction (do not fade strong momentum by default).
+5. **Liquidity/spread checks**
+   - Ensure spread and top-of-book notional pass your minimum thresholds.
+6. **Sizing guardrails**
+   - Validate stake, max notional, and daily loss limits before execution.
+7. **Stop / exit controls**
+   - Confirm stop-loss and `exit_before_sec` are configured.
+8. **Execution mode**
+   - Start in dry-run when changing parameters; switch to `--execute` only after validation.
+
+## Risk Controls Template
+Suggested baseline controls (adapt to your risk profile):
+
+- **Per-trade risk cap**: 1%-15% of account equity (profile dependent)
+- **Daily max loss**: hard stop at 10%-15%
+- **Max trades/day**: fixed ceiling to avoid overtrading
+- **Max notional/trade**: strict upper bound
+- **Quote staleness guard**: skip if market data is stale
+- **Spread guard**: skip when spread exceeds threshold
+- **Liquidity guard**: skip when top ask/bid notional is too thin
+- **Extreme skew hedge**: optional small opposite hedge in 95/5-type scenarios
+- **Operational kill switch**: immediate stop on repeated API/DNS/execution failures
+
 ## Risk Notice
 This repository is educational/operational infrastructure, not financial advice.
 Use your own risk limits, daily loss caps, and capital controls.
